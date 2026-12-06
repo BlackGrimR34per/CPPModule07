@@ -6,7 +6,7 @@
 /*   By: yosherau <yosherau@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/04 13:55:19 by yosherau          #+#    #+#             */
-/*   Updated: 2026/11/24 22:34:17 by yosherau         ###   ########.fr       */
+/*   Updated: 2026/12/06 18:30:19 by yosherau         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,11 +15,27 @@
 
 # include <cstddef>
 # include <stdlib.h>
+# include <iostream>
 
-template <typename T>
-void	iter(T *array, std::size_t length, void (*func)(T &elem))
+template <typename T, typename F>
+void	iter(T *array, std::size_t length, void (*func)(F elem))
 {
-	
+	for (std::size_t index = 0; index < length; index++)
+		func(array[index]);
 }
+
+class A
+{
+	private:
+		std::string	message;
+
+	public:
+		A(void);
+		A(std::string customMessage);
+		~A(void);
+		std::string	getMessage(void) const;
+};
+
+// std::ostream&	operator<<(std::ostream &os, const A &object);
 
 #endif
