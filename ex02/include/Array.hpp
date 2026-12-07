@@ -6,7 +6,7 @@
 /*   By: yosherau <yosherau@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 19:52:55 by yosherau          #+#    #+#             */
-/*   Updated: 2026/12/07 11:30:13 by yosherau         ###   ########.fr       */
+/*   Updated: 2026/12/07 17:34:35 by yosherau         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,7 @@ class Array
 		T	&operator[](std::size_t index)
 		{
 			// throw std::out_of_bounds() is better
-			if (index < 0 || index > _size)
+			if (index < 0 || index > _size - 1)
 				throw std::exception();
 			return (_array[index]);
 		}

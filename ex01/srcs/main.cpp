@@ -1,3 +1,4 @@
+
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
@@ -68,7 +69,6 @@ int	main(void)
 	const int array[] = {0, 1, 2, 3};
 	iter(array, ARRAY_LENGTH, ft_addOne);
 
-	
 	// iter(array, ARRAY_LENGTH, ft_addOneError);
 
 	A objectArray[ARRAY_LENGTH];

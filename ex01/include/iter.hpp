@@ -6,7 +6,7 @@
 /*   By: yosherau <yosherau@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/04 13:55:19 by yosherau          #+#    #+#             */
-/*   Updated: 2026/12/06 18:30:19 by yosherau         ###   ########.fr       */
+/*   Updated: 2026/12/07 17:37:13 by yosherau         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,8 @@
 template <typename T, typename F>
 void	iter(T *array, std::size_t length, void (*func)(F elem))
 {
+	if (!array)
+		return ();
 	for (std::size_t index = 0; index < length; index++)
 		func(array[index]);
 }
