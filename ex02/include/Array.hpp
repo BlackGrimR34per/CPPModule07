@@ -6,7 +6,7 @@
 /*   By: yosherau <yosherau@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 19:52:55 by yosherau          #+#    #+#             */
-/*   Updated: 2026/12/06 21:55:39 by yosherau         ###   ########.fr       */
+/*   Updated: 2026/12/07 11:30:13 by yosherau         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,9 @@
 # define ARRAY_HPP
 
 # include <stdlib.h>
+# include <stdexcept>
 
 template <typename T>
-
 class Array
 {
 	private:
@@ -26,10 +26,10 @@ class Array
 	public:
 		Array(void): _array(NULL), _size(0)
 		{
-			_array = new T[_size];
+			_array = new T[_size]();
 		};
 		
-		Array(unsigned int n): _array(new T[n]),_size(n){};
+		Array(unsigned int n): _array(new T[n]()),_size(n){};
 		
 		Array(Array &other):_size(other._size)
 		{
@@ -40,7 +40,7 @@ class Array
 
 		Array	&operator=(Array &other)
 		{
-			if (this != other)
+			if (this != &other)
 			{
 				_size = other._size;
 				delete[] _array;
@@ -49,6 +49,19 @@ class Array
 					_array[index] = other._array[index];
 			}
 			return (*this);
+		}
+
+		T	&operator[](std::size_t index)
+		{
+			// throw std::out_of_bounds() is better
+			if (index < 0 || index > _size)
+				throw std::exception();
+			return (_array[index]);
+		}
+
+		unsigned int	size()
+		{
+			return _size;
 		}
 
 		~Array(void)
